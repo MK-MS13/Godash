@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoDash — Inscription</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #2ECC71;
+      --green-dark:  #27AE60;
+      --green-glow:  rgba(46,204,113,.25);
+      --navy:        #1B2A4A;
+      --navy-light:  #2C4068;
+      --gray-bg:     #F4F7F9;
+      --gray-border: #E0E7EF;
+      --gray-text:   #8A9BB0;
+      --white:       #FFFFFF;
+      --shadow-card: 0 24px 64px rgba(27,42,74,.12);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-bg);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ───── LEFT PANEL ───── */
+    .left-panel {
+      flex: 1;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 20% 80%, rgba(46,204,113,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 10%, rgba(46,204,113,.12) 0%, transparent 60%);
+    }
+
+    /* decorative circles */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(46,204,113,.15);
+    }
+    .deco-circle:nth-child(1){ width:340px; height:340px; top:-80px; right:-100px; }
+    .deco-circle:nth-child(2){ width:200px; height:200px; bottom:60px; left:-60px; }
+    .deco-circle:nth-child(3){ width:120px; height:120px; bottom:180px; right:60px; }
+
+    .panel-content { position: relative; z-index: 1; max-width: 380px; }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .logo-icon {
+      width: 52px; height: 52px;
+      background: var(--green);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px var(--green-glow);
+    }
+
+    .logo-icon svg { width: 28px; height: 28px; }
+
+    .brand-name {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.5px;
+    }
+
+    .panel-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .panel-sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .features { display: flex; flex-direction: column; gap: 18px; }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .feature-dot {
+      width: 36px; height: 36px;
+      background: rgba(46,204,113,.15);
+      border: 1px solid rgba(46,204,113,.35);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feature-dot svg { width: 16px; height: 16px; color: var(--green); }
+
+    .feature-text { font-size: .88rem; color: rgba(255,255,255,.7); }
+    .feature-text strong { color: var(--white); font-weight: 600; }
+
+    /* ───── RIGHT PANEL ───── */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 60px;
+      background: var(--white);
+    }
+
+    .form-wrapper { width: 100%; max-width: 440px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-text);
+      font-size: .85rem;
+      text-decoration: none;
+      margin-bottom: 36px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--navy); }
+    .back-link svg { width: 16px; height: 16px; }
+
+    .form-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: .88rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* ─── FIELD GROUP ─── */
+    .field-group { display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px; }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+
+    label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: .3px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--gray-bg);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 12px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px var(--green-glow);
+      background: var(--white);
+    }
+
+    .input-icon {
+      padding: 0 14px;
+      color: var(--gray-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .input-icon svg { width: 18px; height: 18px; }
+
+    /* phone prefix */
+    .phone-prefix {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding-right: 10px;
+      border-right: 1.5px solid var(--gray-border);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 14px 14px 14px 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      color: var(--navy);
+    }
+    input::placeholder { color: var(--gray-text); }
+
+    .toggle-pw {
+      padding: 0 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray-text);
+      display: grid;
+      place-items: center;
+      transition: color .2s;
+    }
+    .toggle-pw:hover { color: var(--navy); }
+    .toggle-pw svg { width: 18px; height: 18px; }
+
+    /* ─── PASSWORD STRENGTH ─── */
+    .pw-strength { display: flex; gap: 5px; margin-top: 8px; }
+    .pw-bar {
+      flex: 1; height: 3px; border-radius: 99px;
+      background: var(--gray-border);
+      transition: background .3s;
+    }
+    .pw-bar.active-weak   { background: #FF6B6B; }
+    .pw-bar.active-medium { background: #FFD166; }
+    .pw-bar.active-strong { background: var(--green); }
+
+    /* ─── SUBMIT BUTTON ─── */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--green);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      cursor: pointer;
+      letter-spacing: .3px;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(46,204,113,.35);
+    }
+    .btn-submit:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(46,204,113,.45);
+    }
+    .btn-submit:active { transform: translateY(0); }
+
+    .btn-submit::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: var(--gray-text);
+      font-size: .78rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-border);
+    }
+
+    /* ─── LOGIN LINK ─── */
+    .login-link {
+      text-align: center;
+      font-size: .88rem;
+      color: var(--gray-text);
+    }
+    .login-link a {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .login-link a:hover { color: var(--green); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: .88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 32px rgba(0,0,0,.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      z-index: 999;
+      border-left: 4px solid var(--green);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      .left-panel { display: none; }
+      .right-panel { flex: 1; padding: 48px 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .right-panel { padding: 36px 20px; align-items: flex-start; padding-top: 60px; }
+      .form-title { font-size: 1.6rem; }
+    }
+
+    /* ─── ENTRANCE ANIMATION ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-wrapper > * {
+      animation: fadeUp .5s ease both;
+    }
+    .form-wrapper > *:nth-child(1) { animation-delay: .05s; }
+    .form-wrapper > *:nth-child(2) { animation-delay: .12s; }
+    .form-wrapper > *:nth-child(3) { animation-delay: .18s; }
+    .form-wrapper > *:nth-child(4) { animation-delay: .24s; }
+    .form-wrapper > *:nth-child(5) { animation-delay: .30s; }
+    .form-wrapper > *:nth-child(6) { animation-delay: .36s; }
+    .form-wrapper > *:nth-child(7) { animation-delay: .42s; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ LEFT PANEL ══ -->
+  <div class="left-panel">
+    <div class="deco-circle"></div>
+    <div class="deco-circle"></div>
+    <div class="deco-circle"></div>
+
+    <div class="panel-content">
+      <div class="brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <span class="brand-name">GoDash</span>
+      </div>
+
+      <h1 class="panel-title">Le meilleur service<br>de livraison 🚀</h1>
+      <p class="panel-sub">Rejoignez des milliers de clients satisfaits et recevez vos commandes en un temps record, partout en Algérie.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <p class="feature-text"><strong>Livraison express</strong> — Recevez votre commande en moins de 30 min</p>
+        </div>
+        <div class="feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <p class="feature-text"><strong>+50 000 clients</strong> — Font confiance à GoDash chaque jour</p>
+        </div>
+        <div class="feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <p class="feature-text"><strong>100% sécurisé</strong> — Vos données et paiements protégés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RIGHT PANEL ══ -->
+  <div class="right-panel">
+    <div class="form-wrapper">
+
+      <a href="#" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Retour
+      </a>
+
+      <h2 class="form-title">Bonjour ! 👋</h2>
+      <p class="form-sub">Inscrivez-vous pour profiter du meilleur service de livraison.</p>
+
+      <div class="field-group">
+
+        <!-- Phone -->
+        <div class="field">
+          <label for="phone">Numéro de téléphone</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.45 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.48a16 16 0 0 0 5.61 5.61l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+              </svg>
+            </span>
+            <span class="phone-prefix">+213</span>
+            <input type="tel" id="phone" placeholder="0X XX XX XX XX" maxlength="14" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <div class="input-wrap" id="wrap-pw">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="password" placeholder="Mot de passe" oninput="checkStrength(this.value)" />
+            <button class="toggle-pw" type="button" onclick="togglePw('password', this)" aria-label="Afficher/masquer">
+              <svg id="eye-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-bar" id="bar1"></div>
+            <div class="pw-bar" id="bar2"></div>
+            <div class="pw-bar" id="bar3"></div>
+            <div class="pw-bar" id="bar4"></div>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field">
+          <label for="confirm">Confirmer le mot de passe</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="confirm" placeholder="Confirmer le mot de passe" />
+            <button class="toggle-pw" type="button" onclick="togglePw('confirm', this)" aria-label="Afficher/masquer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-submit" onclick="handleSubmit()">S'inscrire</button>
+
+      <div class="divider">ou</div>
+
+      <p class="login-link">
+        Vous avez déjà un compte ? <a href="login.html" target="_self">Se connecter</a>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ── Password visibility toggle ── */
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      const isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.querySelector('svg').style.opacity = isText ? '1' : '.4';
+    }
+
+    /* ── Strength indicator ── */
+    function checkStrength(val) {
+      const bars = [1,2,3,4].map(i => document.getElementById('bar'+i));
+      bars.forEach(b => b.className = 'pw-bar');
+
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const cls = score <= 1 ? 'active-weak' : score <= 2 ? 'active-medium' : 'active-strong';
+      for (let i = 0; i < score; i++) bars[i].classList.add(cls);
+    }
+
+    /* ── Phone auto-format ── */
+    document.getElementById('phone').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'');
+      if (v.length > 10) v = v.slice(0,10);
+      this.value = v.replace(/(\d{2})(?=\d)/g,'$1 ').trim();
+    });
+
+    /* ── Submit ── */
+    async function handleSubmit() {
+        const phone = document.getElementById('phone').value.trim();
+        const pw    = document.getElementById('password').value;
+        const conf  = document.getElementById('confirm').value;
+
+        if (!phone) return showToast('⚠️ Veuillez entrer votre numéro.');
+        if (pw.length < 6) return showToast('⚠️ Le mot de passe doit contenir au moins 6 caractères.');
+        if (pw !== conf) return showToast('⚠️ Les mots de passe ne correspondent pas.');
+
+        try {
+            const formData = new FormData();
+            formData.append('phone', phone);
+            formData.append('password', pw);
+            formData.append('confirm', conf);
+
+            const response = await fetch('register.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const text = await response.text(); // On récupère d'abord en texte pour déboguer
+            const result = JSON.parse(text);
+
+            if (result.success) {
+            showToast('✅ ' + result.message);
+            setTimeout(() => { window.location.href = result.redirect; }, 1500);
+            } else {
+                showToast('⚠️ ' + result.message);
+            }
+        } catch (error) {
+            showToast('❌ Erreur de connexion au serveur.');
+        }
+    }
+
+    // AJOUT DE LA FONCTION MANQUANTE
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+</script>
+</body>
+</html>
